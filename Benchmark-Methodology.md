@@ -9,15 +9,33 @@ The `simplejson` package on PyPI ships a C accelerator called `_speedups`: a nat
 The fix monkey-patches `py_make_scanner` and `py_scanstring` onto a fresh `JSONDecoder` instance before running the benchmark:
 
 ```python
-import simplejson
-from simplejson.decoder import JSONDecoder, py_make_scanner
-from simplejson.scanner import py_scanstring
+def _force_pure_python_simplejson() -> bool:
+    """Disable simplejson's C accelerators for the rest of the process.
 
-def force_pure_python_simplejson():
-    decoder = JSONDecoder()
-    decoder.parse_string = py_scanstring
-    decoder.scan_once = py_make_scanner(decoder)
-    return decoder.decode
+    simplejson ships a `_speedups` C extension; when it's installed (which
+    is the default for binary wheels), `simplejson.loads` is almost as fast
+    as CPython's `json.loads`. That makes the simplejson column in our
+    benchmark measure Rust-vs-C, not Rust-vs-pure-Python.
+
+    We build a `JSONDecoder` and swap out its scanner/scanstring for the
+    pure-Python implementations, then replace `simplejson.loads` at the
+    module level. PyO3's `py.import("simplejson")` returns the same module
+    object, so the Rust-side benchmark picks up the patched `loads`.
+    """
+    import simplejson
+    try:
+        from simplejson.decoder import JSONDecoder, py_scanstring
+        from simplejson.scanner import py_make_scanner
+    except ImportError:
+        return False
+    try:
+        dec = JSONDecoder()
+        dec.parse_string = py_scanstring
+        dec.scan_once = py_make_scanner(dec)
+        simplejson.loads = dec.decode
+    except Exception:
+        return False
+    return True
 ```
 
 Those are the two functions `_speedups` overrides; overriding them back to their pure-Python implementations forces `simplejson.loads` to execute its Python code path. The simplejson column now measures what it claims to: a pure-Python JSON parser, as a reference for how a competent implementation *in Python* performs.
