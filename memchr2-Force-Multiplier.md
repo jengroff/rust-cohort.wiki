@@ -1,4 +1,5 @@
 ## `memchr2` for string scanning
+ 📁 `src/stream.rs` and `src/python_bindings.rs` (both call `memchr2` on string bodies); `src/tokenizer.rs` (the earlier escape-free fast-path scaffold).
 
 Because strings dominate JSON payloads by byte count, the inner loop that drives any JSON parser is "find the end of this
 string." Given:
