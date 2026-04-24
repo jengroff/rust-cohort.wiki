@@ -52,6 +52,6 @@ Some **hash function** _pointers_ (see what I did there?) ->
   (preserves insertion order) or `BTreeMap` (ordered), we change one
   line in `value.rs`.
 
-> **Teacher's note:** `rustc-hash` is the same hash `rustc` itself
+> _**Teacher's note:**_ **`rustc-hash`** is the same hash **`rustc`** itself
 > uses internally. It's inappropriate for user-facing network input but
 > ideal for trusted local data — which is exactly our situation.
