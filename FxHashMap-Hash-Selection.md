@@ -1,19 +1,18 @@
-# 4. Threat-model-aware hash selection (FxHashMap)
+## Threat-model-aware hash selection
 
-*speed*
-
-« [[← 3. int/float split|Integer-Float-Small-Int-Cache]] · [[Home]] · Next: [[5. memchr2 →|memchr2-Force-Multiplier]]
 
 > 📁 `src/value.rs`: the `JsonObject` type alias; used throughout
 > `src/parser.rs` and `src/stream.rs`.
 
-**SipHash** is a cryptographic-grade PRF designed to defend against
-hash-flooding attacks. For a JSON parser called from trusted
-application code, that threat model doesn't apply. The keys are
-whatever the application already decided to parse; there's no
-adversary inserting deliberate collisions because the application
-controls what gets passed to the parser. Paying for cryptographic hash
-strength on every `insert` buys nothing in this setting.
+Rust's standard library `HashMap` uses **SipHash** as its hasher.
+ipHash is a cryptographic-grade PRF designed to defend against hash-flooding attacks
+where an attacker crafts keys that all hash to the same bucket, turning your O(1) map into O(n).
+
+For a JSON parser called from trusted application code, that threat model doesn't apply. The keys are whatever the application already decided to parse; there's no adversary inserting deliberate collisions because the application controls what gets passed to the parser. Paying for cryptographic hash strength on every `insert` buys nothing in this setting.
+
+> **TL;DR** -> We don't need that protection. Our keys come from JSON we've already
+> chosen to parse.
+
 
 ```rust
 use rustc_hash::FxHashMap;
@@ -32,10 +31,21 @@ pub enum JsonValue {
 }
 ```
 
+
 **FxHash** is a simple Wang-style multiplicative hash. For the short
 keys typical of JSON objects (5–20 characters) the speedup on hash
 computation alone is significant.
 
 ---
 
-« [[← 3. int/float split|Integer-Float-Small-Int-Cache]] · [[Home]] · Next: [[5. memchr2 →|memchr2-Force-Multiplier]]
+Some **hash function** _pointers_ (see what I did there?) ->
+- **A hash function** takes a key (the string `"name"`) and returns a
+  number (like `0x9a3b2f01`). That number picks which bucket to use.
+  Faster hash → faster inserts and lookups.
+- **FxHash is a Wang-style multiplicative hash** —> a handful of
+  instructions. SipHash is a full cryptographic round function.
+  For short keys the gap is ~3–5×.
+- **We used a type alias, not a bare switch.** `pub type JsonObject
+  = FxHashMap<...>` means if we later want to switch to `IndexMap`
+  (preserves insertion order) or `BTreeMap` (ordered), we change one
+  line in `value.rs`.
