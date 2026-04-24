@@ -4,20 +4,16 @@
 > instrumentation, allocation hygiene, single-pass streaming, a direct
 > Rust→Python builder, and benchmark methodology.
 
-This wiki unpacks the performance work that turned a week-5 PyO3 extension
-losing 3.5× on medium-sized JSON into a parser that beats CPython's C
-`json` module across every size we test. Each page digs into one decision:
-what it did, why it helped, and where the code lives.
 
----
+
 **Contents**
 1. [[Streaming parser|Streaming-Parser]]
-2. [[memchr2 fast path|memchr2-Fast-Path]]
-3. [[FxHashMap|FxHashMap-Hash-Selection]]
-4. [[[The Rust↔Python allocator seam]|Rust-Python-Allocator-Seam]]
-5. [[int/float split|Integer/Float-Split]]
-6. [[Cow fast path|Cow-Str-Fast-Path]]
-7. [[Benchmark fixes|Benchmark-Methodology]]
+2. [[`memchr2` fast path & force multiplier|memchr2-Fast-Path]]
+3. [[Threat-model-aware hash selection|FxHashMap-Hash-Selection]]
+4. [[The Rust↔Python allocator seam|Rust-Python-Allocator-Seam]]
+5. [[Integer/float split and the small-int cache|Integer/Float-Split]]
+6. [[`Cow<'a, str>` on the string fast path|Cow-Str-Fast-Path]]
+7. [[Benchmark methodology|Benchmark-Methodology]]
 ---
 
 ## What changed, in numbers
