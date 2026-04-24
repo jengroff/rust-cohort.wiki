@@ -14,9 +14,7 @@ For a JSON parser called from trusted application code, that threat model doesn'
 > chosen to parse.
 
 
-> **Teacher's note:** `rustc-hash` is the same hash `rustc` itself
-> uses internally. It's inappropriate for user-facing network input but
-> ideal for trusted local data — which is exactly our situation.
+
 
 ```rust
 use rustc_hash::FxHashMap;
@@ -53,3 +51,7 @@ Some **hash function** _pointers_ (see what I did there?) ->
   = FxHashMap<...>` means if we later want to switch to `IndexMap`
   (preserves insertion order) or `BTreeMap` (ordered), we change one
   line in `value.rs`.
+
+> **Teacher's note:** `rustc-hash` is the same hash `rustc` itself
+> uses internally. It's inappropriate for user-facing network input but
+> ideal for trusted local data — which is exactly our situation.
