@@ -2,7 +2,7 @@
 
 **The key optimizations**
 
-1. [[Single-pass parser|Single-pass-String-Parser]]
+1. [[Streaming parser|Streaming-String-Parser]]
 2. [[Allocator seam|Rust-Python-Allocator-Seam]]
 2. [[Cow fast path|Cow-Str-Fast-Path]]
 3. [[int/float split|Integer-Float-Small-Int-Cache]]
