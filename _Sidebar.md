@@ -4,6 +4,6 @@
 2. [[memchr2 fast path|memchr2-Fast-Path]]
 3. [[FxHashMap|FxHashMap-Hash-Selection]]
 4. [[Rust->Python allocator|Rust-Python-Allocator-Seam]]
-5. [[int/float split|Hitting-CPython's-small-int-Cache]]
+5. [[int/float split|Integer/Float-Split]]
 6. [[Cow fast path|Cow-Str-Fast-Path]]
 7. [[Benchmark fixes|Benchmark-Methodology]]
