@@ -5,8 +5,6 @@
 > Rust→Python builder, and benchmark methodology.
 
 
-
-**Contents**
 1. [[Streaming parser|Streaming-Parser]]
 2. [[`memchr2` fast path & force multiplier|memchr2-Fast-Path]]
 3. [[Threat-model-aware hash selection|FxHashMap-Hash-Selection]]
