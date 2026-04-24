@@ -1,19 +1,17 @@
-# 5. `memchr2` as a force multiplier for a prior design choice
+## `memchr2` for string scanning
 
-*speed*
+Because strings dominate JSON payloads by byte count, the inner loop that drives any JSON parser is "find the end of this
+string." Given:
 
-« [[← 4. FxHashMap|FxHashMap-Hash-Selection]] · [[Home]] · Next: [[6. mem::replace →|mem-replace-in-advance]]
+```
+"hello world","name":...
+ ^^^^^^^^^^^^
+ we want to know where the closing quote is
+```
+A naive loop checks each byte: `is this "? is this \? if neither, advance`. That's one branch per byte.
 
-> 📁 `src/stream.rs` and `src/python_bindings.rs` (both call `memchr2`
-> on string bodies); `src/tokenizer.rs` (the earlier escape-free
-> fast-path scaffold).
-
-The inner loop over a string body — scan until `"` or `\` — is the
-hottest (lol) piece of code in any JSON parser, because strings
-dominate JSON payloads by byte count. Escape-free strings in
-particular are a long run of uninteresting bytes the parser just needs
-to pass through. A scalar loop checks each byte with a
-compare-and-branch, which modern CPUs pipeline well but still execute
+Escape-free strings in particular are a long run of uninteresting bytes the parser just needs
+to pass through. A scalar loop checks each byte with a compare-and-branch, which modern CPUs pipeline well but still execute
 one byte per cycle at best.
 
 `memchr::memchr2` uses SIMD to compare 16 or 32 bytes at a time
