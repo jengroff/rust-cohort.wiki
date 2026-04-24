@@ -1,6 +1,6 @@
-**[[Home]]**
+**[[Overview]]**
 
-**The interesting decisions**
+**The key optimizations**
 
 1. [[Allocator seam|Rust-Python-Allocator-Seam]]
 2. [[Cow fast path|Cow-Str-Fast-Path]]
