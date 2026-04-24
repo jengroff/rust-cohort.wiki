@@ -1,5 +1,10 @@
 > 📁 `src/python_bindings.rs`: the `py_stream` module.
 
+
+> #### _**quick refresher:**_ **PyO3 `Bound<'py, T>`** 
+> **`Python<'py>`** is the **GIL token**: proof the function is holding the Python GIL. You can't touch Python objects without one. **`Bound<'py, T>`** is a reference-counted pointer to a Python object that's only valid while the GIL is held (the `'py` lifetime). **`PyAny`** is the "any Python object" type, equivalent to `object` in Python. Python mental model: **`Bound<'py, PyAny>`** is basically a **`PyObject*`** that Rust tracks more carefully.
+
+
 ## The hidden double-pass
 
 Even after the single-pass streaming work, the Python-facing `parse_json` did this:
