@@ -1,7 +1,7 @@
 **[[Home]]**
 
 1. [[Streaming parser|Streaming-Parser]]
-2. [[memchr2|memchr2-Force-Multiplier]]
+2. [[memchr2|memchr2-Fast-Path]]
 3. [[FxHashMap|FxHashMap-Hash-Selection]]
 4. [[Rust->Python allocator seam|Rust-Python-Allocator-Seam]]
 5. [[int/float split|Integer-Float-Small-Int-Cache]]
