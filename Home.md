@@ -35,7 +35,7 @@ C-accelerated `simplejson` and int-only fixtures:
 
 ---
 
-## The Key Optimizations (ordered subjectively by _interestingness_):
+## The Key Optimizations (in order of appearance):
 
 1. [[ The Rust↔Python allocator seam|Rust-Python-Allocator-Seam]] — *memory (speed flows from it)*
 2. [[ Cow<'a, str> on the string fast path|Cow-Str-Fast-Path]] — *memory*
