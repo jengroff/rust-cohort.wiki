@@ -38,13 +38,13 @@ C-accelerated `simplejson` and int-only fixtures:
 ## The Key Optimizations (ordered subjectively by _interestingness_):
 
 1. [[ The Rust↔Python allocator seam|Rust-Python-Allocator-Seam]] — *memory (speed flows from it)*
-2. [[2. Cow<'a, str> on the string fast path|Cow-Str-Fast-Path]] — *memory*
-3. [[3. Integer/float split and the small-int cache|Integer-Float-Small-Int-Cache]] — *memory + speed*
-4. [[4. Threat-model-aware hash selection (FxHashMap)|FxHashMap-Hash-Selection]] — *speed*
-5. [[5. memchr2 as a force multiplier|memchr2-Force-Multiplier]] — *speed*
-6. [[6. std::mem::replace in advance()|mem-replace-in-advance]] — *memory*
-7. [[7. Keeping the classroom parser alive next to the streaming one|Classroom-Parser-Architecture]] — *architecture*
-8. [[8. Fixing the benchmark to be less flattering|Benchmark-Methodology]] — *methodology*
+2. [[ Cow<'a, str> on the string fast path|Cow-Str-Fast-Path]] — *memory*
+3. [[ Integer/float split and the small-int cache|Integer-Float-Small-Int-Cache]] — *memory + speed*
+4. [[ Threat-model-aware hash selection (FxHashMap)|FxHashMap-Hash-Selection]] — *speed*
+5. [[ memchr2 as a force multiplier|memchr2-Force-Multiplier]] — *speed*
+6. [[ std::mem::replace in advance()|mem-replace-in-advance]] — *memory*
+7. [[ Keeping the original parser alive next to the streaming one|Classroom-Parser-Architecture]] — *architecture*
+8. [[ Fixing the benchmark to be less flattering|Benchmark-Methodology]] — *methodology*
 
 ## Appendix
 
