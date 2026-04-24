@@ -1,5 +1,3 @@
-# Direct Rust-> Python streaming builder
-
 > 📁 `src/python_bindings.rs`: the `py_stream` module.
 
 ## The hidden double-pass
