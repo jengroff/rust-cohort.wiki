@@ -1,10 +1,8 @@
-# 2. `Cow<'a, str>` on the string fast path
-
-*memory*
-
-« [[← 1. Allocator seam|Rust-Python-Allocator-Seam]] · [[Home]] · Next: [[3. int/float split →|Integer-Float-Small-Int-Cache]]
+## `Cow<'a, str>` on the string fast path
 
 > 📁 `src/python_bindings.rs`: `parse_string_slice` in `py_stream`.
+
+
 
 ```rust
 /// Returns the string contents. Fast path (no escapes) borrows from the
