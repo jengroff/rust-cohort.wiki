@@ -14,6 +14,10 @@ For a JSON parser called from trusted application code, that threat model doesn'
 > chosen to parse.
 
 
+> **Teacher's note:** `rustc-hash` is the same hash `rustc` itself
+> uses internally. It's inappropriate for user-facing network input but
+> ideal for trusted local data — which is exactly our situation.
+
 ```rust
 use rustc_hash::FxHashMap;
 
