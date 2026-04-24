@@ -2,7 +2,8 @@
 
 **The key optimizations**
 
-1. [[Allocator seam|Rust-Python-Allocator-Seam]]
+1. [[Single-pass parser|Single-pass-String-Parser]]
+2. [[Allocator seam|Rust-Python-Allocator-Seam]]
 2. [[Cow fast path|Cow-Str-Fast-Path]]
 3. [[int/float split|Integer-Float-Small-Int-Cache]]
 4. [[FxHashMap|FxHashMap-Hash-Selection]]
