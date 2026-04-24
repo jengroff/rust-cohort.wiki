@@ -70,6 +70,6 @@ As a result, the whole tokenize phase disappears and `Vec<Token>` and every `Tok
 - The `Vec<Token>`.
 - Every `Token::String(...)` allocation — thousands on a large document.
 
-> **_Rust syntax aside_ — `b'{'`:** the `b` prefix means "byte literal." It's
+> **_Rust syntax aside_: `b'{'`:** the `b` prefix means "byte literal." It's
 > a `u8`, not a `char`. JSON's structural characters are all ASCII, so
 > comparing bytes is both safe and faster than comparing chars.
