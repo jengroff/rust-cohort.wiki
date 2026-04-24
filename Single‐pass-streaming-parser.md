@@ -1,4 +1,4 @@
-## Why was the original slow? (3 min)
+## Why was the original slow?
 
 My week-5 parser had two stages, each walking the whole input:
 
