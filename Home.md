@@ -6,7 +6,7 @@
 
 
 1. [[Streaming parser|Streaming-Parser]]
-2. [[`memchr2` fast path & force multiplier|memchr2-Fast-Path]]
+2. [[ `memchr2` fast path & force multiplier|memchr2-Fast-Path]]
 3. [[Threat-model-aware hash selection|FxHashMap-Hash-Selection]]
 4. [[The Rust↔Python allocator seam|Rust-Python-Allocator-Seam]]
 5. [[Integer/float split and the small-int cache|Integer/Float-Split]]
