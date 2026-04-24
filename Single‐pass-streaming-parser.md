@@ -12,16 +12,13 @@ My week-5 parser had two stages, each walking the whole input:
                   RBrace]
 ```
 
-In this model, every `Token::String("n")` is a heap allocation. For a 65 KB document with 2000 inner objects, that's thousands of `String`s built before the parser has looked at a single `{` or `}`. The tokens live in a `Vec<Token>` which the parser then walks from front to back[^walk]. That vector is ~40+ bytes per entry on top of the string allocations.
+In this model, every `Token::String("n")` is a heap allocation. For a 65 KB document with 2000 inner objects, that's thousands of `String`s built before the parser has looked at a single `{` or `}`. The tokens live in a `Vec<Token>` which the parser then walks from front to back. 
 
+That vector is ~40+ bytes per entry on top of the string allocations. CPython's `json.loads` is a single-pass C parser: one walk over the input, directly into the output dict/list tree, and so that's the model we need to match.
 
-CPython's `json.loads` is a single-pass C parser: one walk over the input, directly into the output dict/list tree; that's the model we
-need to match.
+### Eliminating `Vec<Token>`
 
-
-### 3a. Eliminating `Vec<Token>` — the dispatcher change (6 min)
-
-**Old dispatcher.** Pulled tokens off a pre-built vec:
+_before_: dispatcher pulled tokens off a pre-built `Vec`:
 
 ```rust
 // old parser.rs (simplified)
@@ -38,8 +35,7 @@ fn parse_value(&mut self) -> Result<JsonValue, JsonError> {
 }
 ```
 
-**New dispatcher.** Matches on the next raw byte; no `Token` is ever
-constructed:
+_after_: dispatcher matches on the next raw byte:
 
 ```rust
 // new src/stream.rs
@@ -64,37 +60,16 @@ fn parse_value(&mut self) -> Result<JsonValue, JsonError> {
     }
 }
 ```
+The new dispatcher has the same recursive-descent shape, and the same functions calling each other, 
+but it dispatches on raw `u8` bytes (`b'{'` is the byte `0x78`) instead of on `Token` enum variants.
 
-Same recursive-descent shape. Same functions calling each other. The
-difference: we dispatch on raw `u8` bytes (`b'{'` is the byte `0x7B`)
-instead of on `Token` enum variants someone else built.
-
-> **Beginner aside — `b'{'`:** the `b` prefix means "byte literal." It's
-> a `u8`, not a `char`. JSON's structural characters are all ASCII, so
-> comparing bytes is both safe and faster than comparing chars.
+As a result, the whole tokenize phase disappears and `Vec<Token>` and every `Token::String(...)` allocation.
 
 **What disappears:**
 - The whole tokenize phase.
 - The `Vec<Token>`.
 - Every `Token::String(...)` allocation — thousands on a large document.
 
-**Teaching moment — recursive descent.** Each grammar rule gets one
-function:
-- `parse_value` → dispatches by looking at the next char
-- `parse_array` → consumes `[`, loops calling `parse_value`, expects
-  `]`
-- `parse_object` → consumes `{`, loops calling
-  `parse_string_body` + `parse_value`, expects `}`
-
-The recursion matches the nesting one-to-one. `[1, [2, [3]]]` just
-means `parse_array` calls `parse_value` which calls `parse_array`
-again.
-
-> **Teacher-depth note:** this is also why JSON has no grammar
-> ambiguity and doesn't need a parser generator — LL(1) with a
-> one-token lookahead.
-
-**`Vec<char>` → `&[u8]` in the tokenizer** *(memory · `src/tokenizer.rs`)*
-The old tokenizer eagerly UTF-8-decoded the entire input into a `Vec<char>` (4 bytes per ASCII byte) before doing anything. Switching to `&[u8]` is O(1) — `input.as_bytes()` on a `&str` is the same memory reinterpreted — and the tokenizer now borrows from the caller's buffer (the `'a` lifetime is what lets it compile without copying). This is the architectural prerequisite for every byte-level optimisation that follows: `memchr2` (#5), the `mem::replace` trick over `Token::String` (#6), and the direct Rust→Python byte copy (#1 and #2) all assume the parser is walking a byte slice.
-
-[^walk]: this is the same perf shape you see in programming language implementations — eager AST construction vs. lazy / inline interpretation. Lua, for instance, famously skips the full AST phase.
+> **_Rust syntax aside_ — `b'{'`:** the `b` prefix means "byte literal." It's
+> a `u8`, not a `char`. JSON's structural characters are all ASCII, so
+> comparing bytes is both safe and faster than comparing chars.
