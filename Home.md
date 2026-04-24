@@ -48,6 +48,6 @@ C-accelerated `simplejson` and int-only fixtures:
 
 ## Appendix
 
-- [[Supporting changes that didn't make the list|Supporting-Changes]]
+- [[Supporting changes|Supporting-Changes]]
 - [[Residual concerns|Residual-Concerns]]
 - [[How to verify the claims empirically|Verify-Empirically]]
