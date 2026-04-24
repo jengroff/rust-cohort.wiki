@@ -1,6 +1,5 @@
 # 3. Integer/float split and the small-int cache
 
-*memory + speed*
 
 « [[← 2. Cow fast path|Cow-Str-Fast-Path]] · [[Home]] · Next: [[4. FxHashMap →|FxHashMap-Hash-Selection]]
 
