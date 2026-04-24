@@ -3,8 +3,6 @@
 > 📁 `src/python_bindings.rs`: `parse_number_py` in `py_stream`.
 
 
-
-
 `json.loads('{"age": 30}')` returns `{'age': 30}`: a Python `int`. The previous version of the parser returned `{'age': 30.0}` because `JsonValue::Number` was typed `f64`. This was both a correctness bug (diverges from the standard library) and, less obviously, a performance bug for two reasons.
 
 **Speed.** Parsing an integer literal as `i64` is cheap. Parsing the same bytes as `f64` is substantially more work: `str::parse::<f64>()` has to handle sign, integer part, fractional part, exponent, etc. Even when the input *is* an integer, the float parser doesn't know that until it's done parsing.
