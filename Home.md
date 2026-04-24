@@ -1,4 +1,4 @@
-# Performance-impacting Changes in Rust JSON Parser
+# Performance-impacting changes in Rust JSON parser
 
 > Five themes account for essentially all of the delta: baseline
 > instrumentation, allocation hygiene, single-pass streaming, a direct
@@ -35,10 +35,7 @@ C-accelerated `simplejson` and int-only fixtures:
 
 ---
 
-## The interesting decisions
-
-Ordered by the (subjective) criterion of how interesting they are as
-decisions — not by raw speedup. Each links to its own page.
+## The Key Optimizations (ordered subjectively by _interestingness_):
 
 1. [[1. The Rust↔Python allocator seam|Rust-Python-Allocator-Seam]] — *memory (speed flows from it)*
 2. [[2. Cow<'a, str> on the string fast path|Cow-Str-Fast-Path]] — *memory*
@@ -49,8 +46,8 @@ decisions — not by raw speedup. Each links to its own page.
 7. [[7. Keeping the classroom parser alive next to the streaming one|Classroom-Parser-Architecture]] — *architecture*
 8. [[8. Fixing the benchmark to be less flattering|Benchmark-Methodology]] — *methodology*
 
-## Everything else
+## Appendix
 
-- [[Supporting changes that didn't make the interesting list|Supporting-Changes]]
+- [[Supporting changes that didn't make the list|Supporting-Changes]]
 - [[Residual concerns|Residual-Concerns]]
 - [[How to verify the claims empirically|Verify-Empirically]]
