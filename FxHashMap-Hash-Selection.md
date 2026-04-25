@@ -1,6 +1,3 @@
-# Threat-model-aware hash selection
-
-
 > 📁 [`src/value.rs`](https://github.com/jengroff/rust-cohort/blob/main/rust-json-parser/src/value.rs): the `JsonObject` type alias; used throughout
 > [`src/parser.rs`](https://github.com/jengroff/rust-cohort/blob/main/rust-json-parser/src/parser.rs) and [`src/stream.rs`](https://github.com/jengroff/rust-cohort/blob/main/rust-json-parser/src/stream.rs).
 

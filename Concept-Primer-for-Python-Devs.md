@@ -1,5 +1,3 @@
-# Concept primer for Python developers
-
 This wiki assumes a few Rust concepts that don't have one-to-one
 equivalents in Python. Five sections, ~5 minutes total. If you've
 written Rust before, you can skip this. None of it is new to a Rust

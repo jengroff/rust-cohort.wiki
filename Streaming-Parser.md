@@ -1,5 +1,3 @@
-# Streaming parser
-
 > 📁 [`src/parser.rs`](https://github.com/jengroff/rust-cohort/blob/main/rust-json-parser/src/parser.rs) + [`src/tokenizer.rs`](https://github.com/jengroff/rust-cohort/blob/main/rust-json-parser/src/tokenizer.rs) (preserved two-pass pedagogical path), [`src/stream.rs`](https://github.com/jengroff/rust-cohort/blob/main/rust-json-parser/src/stream.rs) (streaming rewrite), [`src/lib.rs`](https://github.com/jengroff/rust-cohort/blob/main/rust-json-parser/src/lib.rs) (top-level entrypoint that delegates).
 
 ## Replacing lexer/parser with a streaming parser

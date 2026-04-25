@@ -1,7 +1,6 @@
-# `int` vs `float`: hitting CPython's small-int cache
-
 > 📁 [`src/python_bindings.rs`](https://github.com/jengroff/rust-cohort/blob/main/rust-json-parser/src/python_bindings.rs): `parse_number_py` in `py_stream`.
 
+*Hitting CPython's small-int cache.*
 
 `json.loads('{"age": 30}')` returns `{'age': 30}`: a Python `int`. The previous version of the parser returned `{'age': 30.0}` because `JsonValue::Number` was typed `f64`. This was both a correctness bug (diverges from the standard library) and, less obviously, a performance bug for two reasons.
 

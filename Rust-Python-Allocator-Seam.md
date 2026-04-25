@@ -1,5 +1,3 @@
-# The Rust↔Python allocator seam
-
 > 📁 [`src/python_bindings.rs`](https://github.com/jengroff/rust-cohort/blob/main/rust-json-parser/src/python_bindings.rs): the `py_stream` module.
 
 
