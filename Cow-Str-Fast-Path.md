@@ -1,6 +1,6 @@
 # `Cow<'a, str>` on the string fast path
 
-> 📁 `src/python_bindings.rs`: `parse_string_slice` in `py_stream`.
+> 📁 [`src/python_bindings.rs`](https://github.com/jengroff/rust-cohort/blob/main/rust-json-parser/src/python_bindings.rs): `parse_string_slice` in `py_stream`.
 
 ```rust
 /// Returns the string contents. Fast path (no escapes) borrows from the

@@ -1,6 +1,6 @@
 # Benchmark methodology
 
-> 📁 `python/rust_json_parser/__main__.py`: the simplejson pure-Python patch and the diversified fixtures.
+> 📁 [`python/rust_json_parser/__main__.py`](https://github.com/jengroff/rust-cohort/blob/main/rust-json-parser/python/rust_json_parser/__main__.py): the simplejson pure-Python patch and the diversified fixtures.
 
 The performance-relevant content in this commit is what it *fixes* about the measurement setup, not new code on the hot path.
 

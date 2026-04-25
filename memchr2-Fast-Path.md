@@ -1,6 +1,6 @@
 # `memchr2` as a force multiplier for a prior design choice
 
-> 📁 `src/stream.rs` and `src/python_bindings.rs` (both call `memchr2` on string bodies); `src/tokenizer.rs` (the earlier escape-free fast-path scaffold).
+> 📁 [`src/stream.rs`](https://github.com/jengroff/rust-cohort/blob/main/rust-json-parser/src/stream.rs) and [`src/python_bindings.rs`](https://github.com/jengroff/rust-cohort/blob/main/rust-json-parser/src/python_bindings.rs) (both call `memchr2` on string bodies); [`src/tokenizer.rs`](https://github.com/jengroff/rust-cohort/blob/main/rust-json-parser/src/tokenizer.rs) (the earlier escape-free fast-path scaffold).
 
 The inner loop over a string body — scan until `"` or `\` — is the hottest (lol) piece of code in any JSON parser, because strings dominate JSON payloads by byte count. Escape-free strings in particular are a long run of uninteresting bytes the parser just needs to pass through. A scalar loop checks each byte with a compare-and-branch, which modern CPUs pipeline well but still execute one byte per cycle at best.
 

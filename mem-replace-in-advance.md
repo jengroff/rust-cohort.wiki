@@ -1,6 +1,6 @@
 # `std::mem::replace` in `advance()`
 
-> 📁 `src/parser.rs`: the two-pass `advance()`.
+> 📁 [`src/parser.rs`](https://github.com/jengroff/rust-cohort/blob/main/rust-json-parser/src/parser.rs): the two-pass `advance()`.
 
 **A note on relevance.** This change predates the streaming parser and lives on the preserved-for-pedagogy two-pass path. The perf impact is historical — `parse_json` no longer routes through `Vec<Token>` at all — but the Rust idiom it showcases is timeless, and it shows up all over the standard library (`Option::take`, `mem::swap`, `Vec::swap_remove`). Worth a page on its own for the idiom alone.
 
