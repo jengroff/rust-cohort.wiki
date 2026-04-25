@@ -1,8 +1,9 @@
+# The Rust↔Python allocator seam
+
 > 📁 `src/python_bindings.rs`: the `py_stream` module.
 
 
-> #### _**quick refresher:**_ **PyO3 `Bound<'py, T>`** 
-> **`Python<'py>`** is the **GIL token**: proof the function is holding the Python GIL. You can't touch Python objects without one. **`Bound<'py, T>`** is a reference-counted pointer to a Python object that's only valid while the GIL is held (the `'py` lifetime). **`PyAny`** is the "any Python object" type, equivalent to `object` in Python. Python mental model: **`Bound<'py, PyAny>`** is basically a **`PyObject*`** that Rust tracks more carefully.
+> **_Concept refresher — PyO3 `Bound<'py, T>`:_** **`Python<'py>`** is the **GIL token**: proof the function is holding the Python GIL. You can't touch Python objects without one. **`Bound<'py, T>`** is a reference-counted pointer to a Python object that's only valid while the GIL is held (the `'py` lifetime). **`PyAny`** is the "any Python object" type, equivalent to `object` in Python. Python mental model: **`Bound<'py, PyAny>`** is basically a **`PyObject*`** that Rust tracks more carefully.
 
 
 ## The hidden double-pass
@@ -20,8 +21,7 @@ Parse the input into a `JsonValue` tree allocated in Rust's heap; then recursive
 
 The second traversal is not doing anything semantically new. It's reading a tree and building a structurally-identical tree in a different heap. From the caller's perspective, the `JsonValue` stage is a completely invisible intermediate: the Python code never sees it. It exists purely because the parser was designed to return `JsonValue` and then the binding layer was designed to convert.
 
-> **Python analogue:** It's like writing `list(map(str, generator))` when you already have a generator and just want a list of strings. 
-> You didn't need the intermediate iterator: you could have written the comprehension directly:
+> **_Side note — Python analogue:_** It's like writing `list(map(str, generator))` when you already have a generator and just want a list of strings. You didn't need the intermediate iterator: you could have written the comprehension directly:
 > ```python
 > result = list(map(str, generator))      # unnecessary intermediate
 > result = [str(x) for x in generator]    # direct construction
@@ -57,10 +57,5 @@ fn parse_object(&mut self) -> PyResult<Bound<'py, PyAny>> {
 No `JsonValue` is ever materialised, and the Rust-side tree entirely drops out of the pipeline. The only
 allocator on the hot path is **pymalloc**.
 
-> _**What is pymalloc?**_
-> CPython maintains pre-allocated arenas for small (< 256 byte) allocations. A `PyDict`
-> or `PyString` alloc is a pointer bump inside an existing arena, not
-> a syscall. For "many small allocations in a tight loop," pymalloc
-> is dozens of times faster than `malloc` — which is exactly why
-> Instagram and similar shops built their infrastructure around it.
+> **_Concept refresher — pymalloc:_** CPython maintains pre-allocated arenas for small (< 256 byte) allocations. A `PyDict` or `PyString` alloc is a pointer bump inside an existing arena, not a syscall. For "many small allocations in a tight loop," pymalloc is dozens of times faster than `malloc` — which is exactly why Instagram and similar shops built their infrastructure around it.
 

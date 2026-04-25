@@ -1,8 +1,10 @@
+# Streaming parser
+
 > 📁 `src/parser.rs` + `src/tokenizer.rs` (preserved two-pass pedagogical path), `src/stream.rs` (streaming rewrite), `src/lib.rs` (top-level entrypoint that delegates).
 
-## Replace lexer/parser with streaming parser
+## Replacing lexer/parser with a streaming parser
 
-My week-5 parser had two stages, each walking the whole input:
+My week-5 parser had two stages, each scanning the whole input:
 
 ```rust
 // pass 1: tokenize                     pass 2: parse
@@ -14,7 +16,7 @@ My week-5 parser had two stages, each walking the whole input:
                   RBrace]
 ```
 
-In this model, every `Token::String("n")` is a heap allocation. For a 65 KB document with 2000 inner objects, that's thousands of `String`s built before the parser has looked at a single `{` or `}`. The tokens live in a `Vec<Token>` which the parser then walks from front to back.  
+In this model, every `Token::String("n")` is a heap allocation. For a 65 KB document with 2000 inner objects, that's thousands of `String`s built before the parser has looked at a single `{` or `}`. The tokens live in a `Vec<Token>` which the parser then consumes from front to back.  
 
 ### Dispatching on the raw next byte
 
@@ -55,9 +57,7 @@ Same recursive-descent shape. Same functions calling each other. The
 difference: we dispatch on raw `u8` bytes (`b'{'` is the byte `0x7B`)
 instead of on `Token` enum variants. 
 
-> **_Rust syntax aside_: `b'{'`:** the `b` prefix means "byte literal." It's
-> a `u8`, not a `char`. JSON's structural characters are all ASCII, so
-> comparing bytes is both safe and faster than comparing chars.
+> **_Concept refresher — `b'{'`:_** the `b` prefix means "byte literal." It's a `u8`, not a `char`. JSON's structural characters are all ASCII, so comparing bytes is both safe and faster than comparing chars.
 
 The old two-pass implementation **isn't deleted**. It's preserved as `crate::parser`, the top-level `parse_json` delegates to `stream::parse`, and the classroom exposition stays intact. I explicitly wanted to keep the pedagogical path alive next to the fast path; the lexer/parser split is still the right way to teach parsing, it's just not as fast as the streaming version :-). 
 

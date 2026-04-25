@@ -1,18 +1,8 @@
-## Performance-impacting changes in Rust JSON parser
+# Performance-impacting changes in Rust JSON parser
 
 > Five themes account for essentially all of the delta: baseline
 > instrumentation, allocation hygiene, single-pass streaming, a direct
 > Rust→Python builder, and benchmark methodology.
-
-
-1. [[Streaming parser|Streaming-Parser]]
-2. [[memchr2 fast path & force multiplier|memchr2-Fast-Path]]
-3. [[Threat-model-aware hash selection|FxHashMap-Hash-Selection]]
-4. [[The Rust↔Python allocator seam|Rust-Python-Allocator-Seam]]
-5. [[Integer/float split and the small-int cache|Integer/Float-Split]]
-6. [[Cow<'a, str> on the string fast path|Cow-Str-Fast-Path]]
-7. [[Benchmark methodology|Benchmark-Methodology]]
----
 
 ## What changed, in numbers
 
@@ -36,6 +26,14 @@ C-accelerated `simplejson` and int-only fixtures:
 | XLarge         | 548 KB   | 1.15× faster       | 9.13× faster                       |
 | Deeply nested  | 228 deep | 1.19× faster       | 21.78× faster                      |
 
----
+## How the work breaks down
 
+Each page below covers one decision in the work.
 
+1. [[Streaming parser|Streaming-Parser]]
+2. [[memchr2 fast path & force multiplier|memchr2-Fast-Path]]
+3. [[Threat-model-aware hash selection|FxHashMap-Hash-Selection]]
+4. [[The Rust↔Python allocator seam|Rust-Python-Allocator-Seam]]
+5. [[Integer/float split and the small-int cache|Integer-Float-Split]]
+6. [[Cow<'a, str> on the string fast path|Cow-Str-Fast-Path]]
+7. [[Benchmark methodology|Benchmark-Methodology]]
