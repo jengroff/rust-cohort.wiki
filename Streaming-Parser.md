@@ -63,3 +63,7 @@ The old two-pass implementation **isn't deleted**. It's preserved as `crate::par
 
 
 
+
+---
+
+[[Home]] · [[memchr2 fast path →|memchr2-Fast-Path]]

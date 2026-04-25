@@ -89,3 +89,7 @@ fn tokenize_string(&mut self) -> Result<Token, JsonError> {
 Without a contiguous span structured that way, there's no single slice to feed to `memchr2`. The combined effect of the two commits is larger than either in isolation: one establishes the shape of the fast path, the other turns the scan inside that shape from scalar to SIMD.
 
 > **_Side note:_** the slow path also pre-extends its buffer with the clean prefix it already scanned before processing escapes — so even an escape-containing string doesn't re-walk the bytes it already passed through. Small detail, real effect on strings with escapes near the end.
+
+---
+
+[[← Streaming parser|Streaming-Parser]] · [[Home]] · [[Threat-model-aware hashing →|FxHashMap-Hash-Selection]]

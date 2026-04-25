@@ -37,3 +37,4 @@ Each page below covers one decision in the work.
 5. [[Integer/float split and the small-int cache|Integer-Float-Split]]
 6. [[Cow<'a, str> on the string fast path|Cow-Str-Fast-Path]]
 7. [[Benchmark methodology|Benchmark-Methodology]]
+8. [[std::mem::replace in advance() — Rust-idiom showcase|mem-replace-in-advance]]

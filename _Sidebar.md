@@ -7,3 +7,4 @@
 5. [[int/float split|Integer-Float-Split]]
 6. [[Cow fast path|Cow-Str-Fast-Path]]
 7. [[Benchmark fixes|Benchmark-Methodology]]
+8. [[mem::replace idiom|mem-replace-in-advance]]

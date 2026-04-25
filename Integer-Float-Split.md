@@ -52,3 +52,7 @@ fn parse_number_py(&mut self) -> PyResult<Bound<'py, PyAny>> {
 There's one accepted regression: integers that overflow `i64` (more than 19-ish digits) fall back to `f64`, where `json.loads` would give you a Python bigint. The commit flags this explicitly. Matching CPython's arbitrary-precision int parser from Rust would require either building a bigint by hand or routing through CPython's own `PyLong_FromString`. The trade-off was made consciously.
 
 > **_Side note — Python-expert question:_** what happens for `12345678901234567890`? (Answer: overflows `i64`, falls back to `f64`. That's a mild divergence from `json.loads`, which would return a Python bigint. Trade-off we accepted.)
+
+---
+
+[[← Rust↔Python allocator seam|Rust-Python-Allocator-Seam]] · [[Home]] · [[Cow fast path →|Cow-Str-Fast-Path]]

@@ -59,3 +59,7 @@ allocator on the hot path is **pymalloc**.
 
 > **_Concept refresher — pymalloc:_** CPython maintains pre-allocated arenas for small (< 256 byte) allocations. A `PyDict` or `PyString` alloc is a pointer bump inside an existing arena, not a syscall. For "many small allocations in a tight loop," pymalloc is dozens of times faster than `malloc` — which is exactly why Instagram and similar shops built their infrastructure around it.
 
+
+---
+
+[[← Threat-model-aware hashing|FxHashMap-Hash-Selection]] · [[Home]] · [[int/float split →|Integer-Float-Split]]

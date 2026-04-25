@@ -31,3 +31,7 @@ fn parse_string_slice(&mut self) -> PyResult<std::borrow::Cow<'a, str>> {
 When the fast path returns a `Cow::Borrowed`, `PyString::new(py, key.as_ref())` copies those bytes directly from the input buffer into a freshly-allocated Python string. No Rust-side `String` is allocated along the way. The older `crate::stream::parse_string_body` returned an owned `String`, which meant every clean string paid for a Rust allocation even though the final result was a copy into Python's heap.
 
 The `Cow` return type lets the fast path skip that Rust-side `String` entirely: the only copy of the bytes is the one that ends up inside the `PyString`. The slow path still has to build a Rust `String`, but escapes are rare enough that the `Cow::Owned` case is the exception.
+
+---
+
+[[← int/float split|Integer-Float-Split]] · [[Home]] · [[Benchmark methodology →|Benchmark-Methodology]]

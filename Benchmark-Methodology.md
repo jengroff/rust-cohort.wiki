@@ -47,3 +47,7 @@ Those are the two functions `_speedups` overrides; overriding them back to their
 The original fixtures were very kind to this parser. Records were mostly small integer IDs and short strings: the exact shapes that the direct-builder optimisations were tuned for (small-int cache, `memchr2` on escape-free strings, the **`Cow<'a, str>`** fast path on clean keys). A benchmark composed entirely of those paths is going to report numbers well above what any realistic workload will actually see, because real JSON contains floats, booleans, nested objects, and occasional longer/escaped strings that route to the slower paths.
 
 I added per-record floats, booleans, and a nested **`address`** sub-object across all size tiers, plus an XLarge (~500 KB) case and a 228-deep nesting case. The diversification exercises the slow-path float parse, the **`PyBool`/`PyNone`** branches in `parse_value`, and the nested `parse_object` recursion. The result is a smaller headline multiplier: Medium drops from an earlier claim of ~1.65× to ~1.40×, though part of that is the Medium fixture growing from ~3 KB to ~11 KB rather than a pure methodological correction: but the smaller number is the *honest* number.
+
+---
+
+[[← Cow fast path|Cow-Str-Fast-Path]] · [[Home]] · [[mem::replace idiom →|mem-replace-in-advance]]

@@ -53,3 +53,7 @@ Some **hash function** _pointers_ (see what I did there?) ->
   line in `value.rs`.
 
 > **_Side note:_** **`rustc-hash`** is the same hash **`rustc`** itself uses internally. It's inappropriate for user-facing network input but ideal for trusted local data — which is exactly our situation.
+
+---
+
+[[← memchr2 fast path|memchr2-Fast-Path]] · [[Home]] · [[Rust↔Python allocator seam →|Rust-Python-Allocator-Seam]]
