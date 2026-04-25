@@ -50,3 +50,7 @@ These ideas recur across the pages above and aren't really one-page topics. The 
 - **Rust↔Python FFI boundary**: [[Allocator seam|Rust-Python-Allocator-Seam]], [[int/float split|Integer-Float-Split]], [[Cow fast path|Cow-Str-Fast-Path]]
 - **CPU-level performance (SIMD, cache, branches)**: [[memchr2 fast path|memchr2-Fast-Path]], with build-time inlining notes in [[Benchmark methodology|Benchmark-Methodology]]
 - **Trusted-input threat model**: [[FxHashMap|FxHashMap-Hash-Selection]], [[int/float split|Integer-Float-Split]] (overflow accepted as bounded loss)
+
+## Acknowledgments
+
+I built this parser during the 6-week Rust-for-Python-developers course taught by [Jim Hodapp](https://github.com/jhodapp) and [Bob Belderbos](https://belderbos.dev/coaching/rust/). The performance work documented above came after the main coursework wrapped, but it stands directly on the Rust foundation they laid: ownership, borrowing, lifetimes, idiomatic recursive descent, the discipline of letting the compiler check the things humans get wrong. Any speed in the explanations here is theirs; any remaining naïveté is mine.
