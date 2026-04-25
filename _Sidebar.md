@@ -1,5 +1,7 @@
 **[[Home]]**
 
+> [[Start here ↓|Concept-Primer-for-Python-Devs]] (Python → Rust primer)
+
 1. [[Streaming parser|Streaming-Parser]]
 2. [[memchr2 fast path|memchr2-Fast-Path]]
 3. [[FxHashMap|FxHashMap-Hash-Selection]]

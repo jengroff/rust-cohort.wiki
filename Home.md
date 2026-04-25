@@ -4,6 +4,8 @@
 > instrumentation, allocation hygiene, single-pass streaming, a direct
 > Rust→Python builder, and benchmark methodology.
 
+> **_New to Rust, coming from Python?_** Start with the [[Concept primer for Python developers|Concept-Primer-for-Python-Devs]]: five sections covering strings/bytes, ownership, lifetimes, PyO3, and CPU-level performance. The rest of the wiki assumes those.
+
 ## What changed, in numbers
 
 **Before** — week-5 PyO3 extension, original benchmark with
@@ -37,4 +39,14 @@ Each page below covers one decision in the work.
 5. [[Integer/float split and the small-int cache|Integer-Float-Split]]
 6. [[Cow<'a, str> on the string fast path|Cow-Str-Fast-Path]]
 7. [[Benchmark methodology|Benchmark-Methodology]]
-8. [[std::mem::replace in advance() — Rust-idiom showcase|mem-replace-in-advance]]
+8. [[std::mem::replace in advance(), a Rust-idiom showcase|mem-replace-in-advance]]
+
+## Architectural threads
+
+These ideas recur across the pages above and aren't really one-page topics. The [[concept primer|Concept-Primer-for-Python-Devs]] introduces them; the list below is an index of where each one shows up most heavily.
+
+- **Strings, bytes, UTF-8**: [[Streaming parser|Streaming-Parser]], [[memchr2 fast path|memchr2-Fast-Path]], [[Cow fast path|Cow-Str-Fast-Path]], [[Allocator seam|Rust-Python-Allocator-Seam]]
+- **Allocation as a visible cost**: every page, but especially [[mem::replace idiom|mem-replace-in-advance]] and [[Allocator seam|Rust-Python-Allocator-Seam]]
+- **Rust↔Python FFI boundary**: [[Allocator seam|Rust-Python-Allocator-Seam]], [[int/float split|Integer-Float-Split]], [[Cow fast path|Cow-Str-Fast-Path]]
+- **CPU-level performance (SIMD, cache, branches)**: [[memchr2 fast path|memchr2-Fast-Path]], with build-time inlining notes in [[Benchmark methodology|Benchmark-Methodology]]
+- **Trusted-input threat model**: [[FxHashMap|FxHashMap-Hash-Selection]], [[int/float split|Integer-Float-Split]] (overflow accepted as bounded loss)
